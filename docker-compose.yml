@@ -1,0 +1,28 @@
+
+
+services:
+  api:
+    container_name: api_service
+    build:
+      context: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      - UVICORN_HOST=0.0.0.0
+      - UVICORN_PORT=8000
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  streamlit:
+    container_name: streamlit_service
+    build:
+      context: ./ui
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+    environment:
+      - API_HOST=api
+      - API_PORT=8000

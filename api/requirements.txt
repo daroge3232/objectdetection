@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+torch
+torchvision
+torchaudio
+pillow
+python-multipart
+pandas
+numpy
+matplotlib
+ultralytics
+sqlalchemy
+

@@ -1,0 +1,57 @@
+# Entorno virtual
+venvapi/
+venv/
+env/
+.venvapi/
+.venv/
+.env/
+
+# Archivos de configuración locales
+*.env
+*.ini
+*.cfg
+*.toml
+
+# Archivos de Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Dependencias instaladas
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Logs
+*.log
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Configuración de VSCode y otros IDE
+.vscode/
+.idea/
+
+# Cachés de pytest o coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos de base de datos temporales
+*.db
+*.sqlite3
+
+# Archivos generados por uvicorn
+*.pid
+
+# Archivos de Docker (si los usas y no quieres subirlos)
+docker-compose.override.yml
+Dockerfile.local
+
+# Archivos de Label Studio o datasets grandes (opcional)
+
+__pycache__/
+*.lsdataset/
