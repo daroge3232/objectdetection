@@ -29,5 +29,5 @@ def detect_image(api_base: str, model: str, file):
 
 
 def detect_video(api_base: str, model: str, file):
-    url = f"{api_base}/predictVideo/predict_video{model}/"
+    url = f"{api_base}/predictVideo2/predict_videov8cust/"
     return _post_file(url, file)

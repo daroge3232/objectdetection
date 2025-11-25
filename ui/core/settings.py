@@ -1,7 +1,7 @@
 import os
 
-#API_BASE_DEFAULT = "http://18.218.234.147:8000/"
-API_BASE_DEFAULT = "http://localhost:8000/"
+API_BASE_EC2 = "http://18.218.234.147:8000"
+API_BASE_DOCKER = "http://localhost:8000"
 
 MODEL_DISPLAY = {
     "v8": "⚙ BlitzScan — YOLOv8",

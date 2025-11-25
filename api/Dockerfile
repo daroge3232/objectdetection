@@ -1,4 +1,4 @@
-FROM python:3.11
+FROM python:3.11-slim
 
 # Instala dependencias del sistema va antes del workdir y es necesario para el manejo de videos
 RUN apt-get update && apt-get install -y ffmpeg && apt-get clean

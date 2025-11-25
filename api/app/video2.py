@@ -13,7 +13,7 @@ from pathlib import Path
 
 router = APIRouter(tags=["PredictVideo2"], prefix="/predictVideo2")
 
-modelv8 = YOLO("models/yolov11.pt")
+modelv8 = YOLO("models/yolov8n.pt")
 
 drawer = DetectionDrawer(font_scale=0.4, thickness=1)
 
@@ -109,6 +109,8 @@ async def predict_video(file: UploadFile = File(...)):
         ], check=True)
 
         shutil.rmtree(temp_dir, ignore_errors=True)
+
+       
 
         return JSONResponse(
             content={

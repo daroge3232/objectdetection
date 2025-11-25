@@ -5,28 +5,48 @@ import requests
 import os
 import streamlit.components.v1 as components
 
+from core.style_loader import load_css
+
 from core.api_client import detect_image, detect_video
 from core.history import list_history_files
 from core.background import set_background
-from core.settings import API_BASE_URL
+from core.settings import API_BASE_URL, API_BASE_DOCKER, API_BASE_EC2
 
 API_BASE = API_BASE_URL
+
+# -------------------------
+# AGREGADO PARA RESET
+# -------------------------
+if "results" not in st.session_state:
+    st.session_state["results"] = []
+
+if "last_mode" not in st.session_state:
+    st.session_state["last_mode"] = None
+# -------------------------
 
 st.set_page_config(page_title="Detector", layout="wide")
 st.markdown(set_background("assets/dark_grid.png"), unsafe_allow_html=True)
 
-if "results" not in st.session_state:
-    st.session_state["results"] = []
-
 st.title("Detector de Productos (YOLO)")
 
 mode = st.radio("Tipo de archivo", ["Imagen", "Video"])
+
+# -------------------------
+# RESET AUTOMÁTICO AL CAMBIAR MODO
+# -------------------------
+if st.session_state["last_mode"] != mode:
+    st.session_state["last_mode"] = mode
+    st.session_state["results"] = []
+# -------------------------
+
 model = st.selectbox("Modelo", ["v8", "v11"])
 
+# Key dependiente del modo para forzar un nuevo uploader al cambiar de modo
 files = st.file_uploader(
     "Sube archivos",
     type=["jpg", "png", "jpeg", "mp4", "mov"],
-    accept_multiple_files=True
+    accept_multiple_files=True,
+    key=f"uploaded_files_{mode}"     # <-- Cambio: key distinta por modo
 )
 
 if files and st.button("Procesar archivos"):
@@ -60,17 +80,27 @@ if files and st.button("Procesar archivos"):
             else:
                 st.error(f"{file.name} no es una imagen válida.")
         else:
-            if file.type.startswith("video"):
-                data = detect_video(API_BASE, model, file)
-                if data and "output_video_url" in data:
-                    video_url = f"{API_BASE}{data['output_video_url']}"
-                    st.session_state["results"].append(
-                        {"type": "video", "url": video_url, "name": file.name}
-                    )
+                if file.type.startswith("video"):
+
+                        with st.spinner(f"Procesando video {file.name}, por favor espera..."):
+                            data = detect_video(API_BASE, model, file)
+
+                        if data and "output_video_url" in data:
+                            video_url = f"{API_BASE_EC2}{data['output_video_url']}"
+                            st.info(f"URL: {video_url}")
+                            st.markdown(
+                                f"""
+                                <video style="width:100%; border-radius: 10px;" controls>
+                                    <source src="{video_url}" type="video/mp4">
+                                </video>
+                                """,
+                                unsafe_allow_html=True
+                            )
+                        else:
+                            st.error(f"Error procesando video {file.name}")
                 else:
-                    st.error(f"Error procesando video {file.name}")
-            else:
-                st.error(f"{file.name} no es un video válido.")
+                        st.error(f"{file.name} no es un video válido.")
+
 
     progress_bar.empty()
     progress_text.empty()
@@ -116,7 +146,7 @@ if st.session_state["results"]:
     #lightbox-modal img, #lightbox-modal video {
         margin-top: 40px;
         max-width: 90%;
-        max-height: 85vh;
+        max-height: 90%;
         border-radius: 10px;
         box-shadow: 0 0 25px black;
     }
