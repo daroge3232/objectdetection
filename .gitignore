@@ -1,10 +1,15 @@
 # Entorno virtual
 venvapi/
+venvui/
+ui/venvui/
 venv/
 env/
+/ui/venvui/
 .venvapi/
 .venv/
 .env/
+*/venv*/
+*/venv*/
 
 # Archivos de configuración locales
 *.env
